@@ -3,3 +3,4 @@ node_modules/
 target/
 *.car
 *.log
+wso2mi-*/
