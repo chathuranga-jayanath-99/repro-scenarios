@@ -14,13 +14,16 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
 source select-product.sh
 
-TOML="$product/conf/deployment.toml"
-CARBONAPPS_DIR="$product/repository/deployment/server/carbonapps"
+PRODUCT_DIR="$ROOT_DIR/$product"
+TOML="$PRODUCT_DIR/conf/deployment.toml"
+CARBONAPPS_DIR="$PRODUCT_DIR/repository/deployment/server/carbonapps"
 
-if [ ! -d "$product" ]; then
-    echo "Error: product directory '$product' not found in $SCRIPT_DIR."
+if [ ! -d "$PRODUCT_DIR" ]; then
+    echo "Error: product directory '$product' not found in $ROOT_DIR."
     exit 1
 fi
 
@@ -64,7 +67,7 @@ echo "Deployed: websocket_1.0.0.car -> $CARBONAPPS_DIR"
 # ── 4. Start server ────────────────────────────────────────────────────────
 echo "Starting $product ..."
 if [ "$product" = "wso2ei-6.6.0" ]; then
-    sh "$product"/bin/integrator.sh
+    sh "$PRODUCT_DIR"/bin/integrator.sh
 else
-    sh "$product"/bin/micro-integrator.sh
+    sh "$PRODUCT_DIR"/bin/micro-integrator.sh
 fi

@@ -17,10 +17,10 @@ curl (HTTP POST) -> websocketProxy1 -> ws://localhost:8082/websocket -> backend
 
 ## Prerequisites
 
-- A WSO2 MI distribution (or EI 6.6.0) — download and unzip it into **this
-  directory**, next to `select-product.sh`, keeping the default folder name
-  (e.g. `wso2mi-4.5.0`, `wso2mi-4.6.0`, `wso2ei-6.6.0`). `select-product.sh`
-  looks for one of these names alongside the scripts.
+- A WSO2 MI distribution (or EI 6.6.0) — download and unzip it into the
+  **repo root** (one level up from this directory), keeping the default
+  folder name (e.g. `wso2mi-4.5.0`, `wso2mi-4.6.0`, `wso2ei-6.6.0`).
+  `start-websocket-server.sh` looks for one of these names there.
 - JDK 11+ and Maven, for building the `websocket` project.
 - Node.js (any recent LTS) — used to run the mock WebSocket backend in
   [backend-ws-server/](backend-ws-server/).
