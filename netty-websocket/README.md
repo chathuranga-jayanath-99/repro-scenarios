@@ -1,8 +1,8 @@
-# Testing the WebSocket scenario
+# netty-websocket
 
-Verifies that the `websocket` MI project still works correctly against the
-Netty dependency update — i.e. that HTTP-to-WebSocket bridging via the
-Netty-based `ws` transport sender is not broken by the jar swap.
+Verifies that HTTP-to-WebSocket bridging via WSO2 MI's Netty-based `ws`
+transport sender works correctly — useful as a quick regression check after
+bumping/patching Netty jars in a MI distribution.
 
 ## Scenario
 
@@ -15,7 +15,42 @@ over that same WebSocket connection is logged by `outDispatchSeq`.
 curl (HTTP POST) -> websocketProxy1 -> ws://localhost:8082/websocket -> backend
 ```
 
-## One-time setup
+## Prerequisites
+
+- A WSO2 MI distribution (or EI 6.6.0) — download and unzip it into **this
+  directory**, next to `select-product.sh`, keeping the default folder name
+  (e.g. `wso2mi-4.5.0`, `wso2mi-4.6.0`, `wso2ei-6.6.0`). `select-product.sh`
+  looks for one of these names alongside the scripts.
+- JDK 11+ and internet access for the first Maven build (the project uses
+  the Maven wrapper, so a separate Maven install isn't required).
+- Node.js (any recent LTS) — used to run the mock WebSocket backend in
+  [backend-ws-server/](backend-ws-server/).
+
+## Quickstart
+
+Three terminals, all from this directory:
+
+```
+# Terminal 1 — build + deploy + start MI, enabling the [transport.ws] sender
+./start-websocket-server.sh
+
+# Terminal 2 — mock backend that WebsocketEp forwards to
+./start-backend-ws-server.sh
+
+# Terminal 3 — send the test request
+./send-test-request.sh "hello world"
+```
+
+`start-websocket-server.sh` prompts you to pick a product/version (matching
+whichever distribution you unzipped), builds the `websocket` project with
+`mvnw`, patches `conf/deployment.toml` to enable the `[transport.ws]` sender
+if it isn't already, deploys the CAR, and starts the server. Wait for
+`WSO2 Micro Integrator started` (or `Starting Integrator`, for EI) in
+`repository/logs/wso2carbon.log` before moving to terminal 2.
+
+## One-time setup (manual alternative)
+
+If you'd rather drive it by hand instead of `start-websocket-server.sh`:
 
 The `[transport.ws]` sender is **disabled by default** in MI. Without
 enabling it, the outbound call to `WebsocketEp` fails with:
@@ -24,9 +59,7 @@ enabling it, the outbound call to `WebsocketEp` fails with:
 AxisFault: The system cannot infer the transport information from the ws://... URL.
 ```
 
-Add this to the server's `conf/deployment.toml` (already done for
-`wso2mi-4.5.0` in this repo — re-check after copying in a fresh MI
-distribution, e.g. when testing a different version):
+Add this to the server's `conf/deployment.toml`:
 
 ```toml
 [transport.ws]
@@ -43,7 +76,7 @@ grep 'name="ws"' <MI_HOME>/conf/axis2/axis2.xml
 # should show: WebsocketTransportSender
 ```
 
-## Steps
+Then:
 
 1. **Build** the `websocket` project:
    ```
