@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<proxy name="websocketProxy1" startOnLoad="true" transports="http https" xmlns="http://ws.apache.org/ns/synapse">
+    <target inSequence="dispatchSeq" faultSequence="outDispatchSeq">
+    </target>
+</proxy>

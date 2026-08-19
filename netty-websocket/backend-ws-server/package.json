@@ -1,0 +1,10 @@
+{
+  "name": "backend-ws-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mock WebSocket backend for the websocket MI project (WebsocketEp -> ws://localhost:8082/websocket)",
+  "main": "server.js",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

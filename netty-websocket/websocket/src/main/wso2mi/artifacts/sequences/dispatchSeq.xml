@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="dispatchSeq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <property name="OUT_ONLY" scope="default" type="BOOLEAN" value="true"/>
+    <property name="FORCE_SC_ACCEPTED" scope="axis2" type="BOOLEAN" value="true"/>
+    <property name="websocket.accept.contentType" scope="axis2" type="STRING" value="text/xml"/>
+    <call>
+        <endpoint key="WebsocketEp"/>
+    </call>
+</sequence>
