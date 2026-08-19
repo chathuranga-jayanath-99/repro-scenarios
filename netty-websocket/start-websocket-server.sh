@@ -25,9 +25,9 @@ if [ ! -d "$product" ]; then
 fi
 
 # ── 1. Build websocket project ────────────────────────────────────────────
-read -r -p "Build websocket project with mvnw? [Y/n] (default: y): " BUILD_CONFIRM
+read -r -p "Build websocket project with Maven? [Y/n] (default: y): " BUILD_CONFIRM
 if [[ "${BUILD_CONFIRM:-y}" =~ ^[Yy]$ ]]; then
-    (cd websocket && ./mvnw clean install -q)
+    (cd websocket && mvn clean install -q)
     echo "Build successful: websocket_1.0.0.car"
 fi
 

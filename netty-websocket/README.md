@@ -21,8 +21,7 @@ curl (HTTP POST) -> websocketProxy1 -> ws://localhost:8082/websocket -> backend
   directory**, next to `select-product.sh`, keeping the default folder name
   (e.g. `wso2mi-4.5.0`, `wso2mi-4.6.0`, `wso2ei-6.6.0`). `select-product.sh`
   looks for one of these names alongside the scripts.
-- JDK 11+ and internet access for the first Maven build (the project uses
-  the Maven wrapper, so a separate Maven install isn't required).
+- JDK 11+ and Maven, for building the `websocket` project.
 - Node.js (any recent LTS) — used to run the mock WebSocket backend in
   [backend-ws-server/](backend-ws-server/).
 
@@ -80,7 +79,7 @@ Then:
 
 1. **Build** the `websocket` project:
    ```
-   cd websocket && ./mvnw clean install
+   cd websocket && mvn clean install
    ```
    Produces `target/websocket_1.0.0.car`.
 
