@@ -27,16 +27,26 @@ curl (HTTP POST) -> websocketProxy1 -> ws://localhost:8082/websocket -> backend
 
 ## Quickstart
 
-Three terminals, all from this directory:
+Three terminals, from the **repo root** (one level up), via the `repro`
+command:
 
 ```
 # Terminal 1 — build + deploy + start MI, enabling the [transport.ws] sender
-./start-websocket-server.sh
+./repro netty-websocket start
 
 # Terminal 2 — mock backend that WebsocketEp forwards to
-./start-backend-ws-server.sh
+./repro netty-websocket backend
 
 # Terminal 3 — send the test request
+./repro netty-websocket test "hello world"
+```
+
+Or run the scripts directly from this directory instead — `repro` is just a
+thin wrapper around them:
+
+```
+./start-websocket-server.sh
+./start-backend-ws-server.sh
 ./send-test-request.sh "hello world"
 ```
 

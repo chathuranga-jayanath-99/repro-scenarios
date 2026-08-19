@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# repro — single entry point for running reproduce scenarios in this repo.
+#
+#   ./repro list
+#   ./repro <scenario>
+#   ./repro <scenario> <command> [args...]
+#
+# Scenario/command metadata lives in scenarios.json, not in this script —
+# that's what lets a future real CLI (e.g. a Node/commander build) reuse the
+# same manifest instead of re-deriving it from shell logic.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MANIFEST="$ROOT/scenarios.json"
+
+if ! command -v jq >/dev/null 2>&1; then
+    echo "error: 'repro' requires jq (brew install jq)" >&2
+    exit 1
+fi
+
+usage() {
+    cat <<EOF
+Usage:
+  ./repro list                       list available scenarios
+  ./repro <scenario>                 list a scenario's commands
+  ./repro <scenario> <command> [..]  run a scenario command
+
+Examples:
+  ./repro netty-websocket start
+  ./repro netty-websocket test "hello world"
+EOF
+}
+
+list_scenarios() {
+    jq -r 'to_entries[] | "\(.key)\t\(.value.description)"' "$MANIFEST" | column -t -s $'\t'
+}
+
+list_commands() {
+    local scenario="$1"
+    jq -r --arg s "$scenario" '.[$s].commands | to_entries[] | "\(.key)\t\(.value.description)"' "$MANIFEST" | column -t -s $'\t'
+}
+
+case "${1:-}" in
+    ""|-h|--help)
+        usage
+        ;;
+    list)
+        list_scenarios
+        ;;
+    *)
+        scenario="$1"
+        shift
+        if ! jq -e --arg s "$scenario" 'has($s)' "$MANIFEST" >/dev/null; then
+            echo "error: unknown scenario '$scenario'" >&2
+            echo >&2
+            echo "Available scenarios:" >&2
+            list_scenarios >&2
+            exit 1
+        fi
+        if [ $# -eq 0 ]; then
+            echo "Commands for '$scenario':"
+            list_commands "$scenario"
+            exit 0
+        fi
+        command="$1"
+        shift
+        script=$(jq -r --arg s "$scenario" --arg c "$command" '.[$s].commands[$c].run // empty' "$MANIFEST")
+        if [ -z "$script" ]; then
+            echo "error: no command '$command' for scenario '$scenario'" >&2
+            echo >&2
+            echo "Commands for '$scenario':" >&2
+            list_commands "$scenario" >&2
+            exit 1
+        fi
+        exec "$ROOT/$scenario/$script" "$@"
+        ;;
+esac

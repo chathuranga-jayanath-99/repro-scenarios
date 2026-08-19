@@ -1,0 +1,19 @@
+{
+  "netty-websocket": {
+    "description": "Verify HTTP-to-WebSocket bridging via MI's Netty ws transport sender",
+    "commands": {
+      "start": {
+        "run": "start-websocket-server.sh",
+        "description": "Build, deploy, and start MI with the [transport.ws] sender enabled"
+      },
+      "backend": {
+        "run": "start-backend-ws-server.sh",
+        "description": "Start the mock WebSocket backend that MI forwards to"
+      },
+      "test": {
+        "run": "send-test-request.sh",
+        "description": "Send a test HTTP request (args passed through, e.g. a message string)"
+      }
+    }
+  }
+}
