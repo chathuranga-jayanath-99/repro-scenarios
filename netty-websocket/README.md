@@ -42,7 +42,7 @@ Three terminals, all from this directory:
 
 `start-websocket-server.sh` prompts you to pick a product/version (matching
 whichever distribution you unzipped), builds the `websocket` project with
-`mvnw`, patches `conf/deployment.toml` to enable the `[transport.ws]` sender
+Maven, patches `conf/deployment.toml` to enable the `[transport.ws]` sender
 if it isn't already, deploys the CAR, and starts the server. Wait for
 `WSO2 Micro Integrator started` (or `Starting Integrator`, for EI) in
 `repository/logs/wso2carbon.log` before moving to terminal 2.
